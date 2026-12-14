@@ -36,7 +36,7 @@ router.put('/updateTransaction/:ind',(req,res)=>{
 
 //Delete element using id
 router.delete('/deleteTransaction/:id',(req,res)=>{
-    Transaction.findByIdAndRemove(req.params.id)
+    Transaction.findByIdAndDelete(req.params.id)
         .then(()=>res.status(200).json({msg:"Transaction deleted successfully"}))
         .catch(err=>res.status(400).json({error:"Unable to delete Transaction due to "+err}));
 });
