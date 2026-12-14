@@ -40,8 +40,9 @@ app.use((req, res, next) => {
 });
 
 app.use((err, req, res, next) => {
-    console.log(err);
-    next();
+    if (res.headersSent) return next(err);
+    const status = err.code === 'LIMIT_FILE_SIZE' ? 413 : (err.status === 400 ? 400 : 500);
+    return res.status(status).json({ error: status < 500 ? 'Invalid request' : 'Internal server error' });
 });
 
 const port = process.env.PORT || 5000;
