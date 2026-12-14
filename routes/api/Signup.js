@@ -6,7 +6,7 @@ const Signup = require("../../models/SignupModel");
 
 const multer = require("multer");
 
-const { v4: uuidv4 } = require("uuid");
+const { randomUUID: uuidv4 } = require('node:crypto');
 
 let path = require("path");
 
